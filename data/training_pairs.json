@@ -1,0 +1,43 @@
+
+[
+  {
+    "query": "What is machine learning?",
+    "positive": "Machine learning enables computers to learn from data.",
+    "negative": "India won the cricket world cup in 2011."
+  },
+  {
+    "query": "How do neural networks work?",
+    "positive": "Neural networks learn patterns using connected layers.",
+    "negative": "Rajma is a popular Indian food."
+  },
+  {
+    "query": "Python for data science",
+    "positive": "Python is widely used for data analysis and science.",
+    "negative": "Football is played by two teams."
+  },
+  {
+    "query": "What is artificial intelligence?",
+    "positive": "Artificial intelligence enables machines to perform intelligent tasks.",
+    "negative": "A car engine converts fuel into mechanical energy."
+  },
+  {
+    "query": "How does deep learning work?",
+    "positive": "Deep learning uses multiple neural network layers to learn features.",
+    "negative": "Cricket players use bats to hit the ball."
+  },
+  {
+    "query": "Explain data analysis",
+    "positive": "Data analysis examines information to discover useful patterns.",
+    "negative": "The Earth revolves around the Sun."
+  },
+  {
+    "query": "How can computers learn from examples?",
+    "positive": "Machine learning enables computers to learn from data.",
+    "negative": "A recipe explains how to prepare a meal."
+  },
+  {
+    "query": "What is a neural network?",
+    "positive": "Neural networks learn patterns using connected layers.",
+    "negative": "Python is widely used for data analysis and science."
+  }
+]
