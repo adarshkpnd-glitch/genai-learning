@@ -167,7 +167,7 @@ def answer_question(vector_store, llm, question: str):
 
     results = vector_store.similarity_search_with_score(
         query=question,
-        k=4,
+        k=10,
     )
 
     if not results:

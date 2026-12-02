@@ -36,3 +36,10 @@ response = llm.invoke(
 )
 
 print(response.text)
+
+
+# wfh - jan(5,23),april(27)june(11)july(6,9-rain)aug(3,31)sep(28)oct(5,6)Nov(10,12,13,18)
+# leave -feb(9)mar(5,6)april(30)may(22)june(5)july(14)aug(17,25,27)sept(23)nov(2,11,23)dec(1)
+# mail wfh---jan(6)mar(2,3)may(1,7,8)
+# mail leave---jan(15,16)
+# confused - April (28,29,30)
