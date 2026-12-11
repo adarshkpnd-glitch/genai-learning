@@ -1,0 +1,90 @@
+# Retrieval Evaluation Summary
+## Project 2 – Evidence-Driven Research Agent
+
+### 1. Objective
+
+Evaluate the retrieval system using Precision@5, Recall@5 and Mean Reciprocal Rank (MRR). Experiment with Reciprocal Rank Fusion (RRF) parameters and candidate retrieval depth to understand their impact on retrieval quality.
+
+### 2. Retrieval Architecture
+
+The retrieval system consists of:
+
+1. Keyword Retrieval – MongoDB text search.
+2. Semantic Retrieval – Sentence Transformers using `all-MiniLM-L6-v2`.
+3. Hybrid Retrieval – Combines keyword and semantic rankings.
+4. Reciprocal Rank Fusion – Merges the two ranked result lists.
+
+### 3. Evaluation Dataset
+
+- Evaluation queries: 5
+- Ground truth: `data/evaluations/retrieval_ground_truth.json`
+- Final retrieval limit: 5
+- Evaluation metrics: Precision@5, Recall@5 and MRR.
+
+### 4. Baseline Results
+
+| Metric | Score |
+|---|---:|
+| Precision@5 | 0.44 |
+| Recall@5 | 0.67 |
+| MRR | 0.59 |
+
+### 5. RRF Tuning Experiment
+
+Tested RRF_K values: 10, 30, 60 and 100.
+
+| RRF_K | Precision@5 | Recall@5 | MRR |
+|---:|---:|---:|---:|
+| 10 | 0.44 | 0.67 | 0.69 |
+| 30 | 0.44 | 0.67 | 0.69 |
+| 60 | 0.44 | 0.67 | 0.70 |
+| 100 | 0.44 | 0.67 | 0.69 |
+
+**Observation:** RRF_K = 60 achieved the highest observed MRR of 0.70. Precision and Recall remained unchanged across the experiments.
+
+**Decision:** Retain RRF_K = 60 provisionally.
+
+### 6. Candidate Depth Tuning Experiment
+
+Tested candidate depths: 5, 10 and 20.
+
+Fixed parameters:
+- RRF_K = 60
+- Final result limit = 5
+
+| Candidate Depth | Precision@5 | Recall@5 | MRR |
+|---:|---:|---:|---:|
+| 5 | 0.48 | 0.73 | 0.75 |
+| 10 | 0.44 | 0.67 | 0.59 |
+| 20 | 0.40 | 0.60 | 0.54 |
+
+**Observation:** Candidate depth 5 achieved the highest scores in this experiment.
+
+**Provisional Decision:**
+- Candidate depth = 5
+- RRF_K = 60
+- Final result limit = 5
+
+### 7. Important Evaluation Limitations
+
+1. The evaluation dataset currently contains only five queries.
+2. RQ004 ground-truth evidence IDs were revised after inspecting retrieval results. This introduces a risk of evaluation bias.
+3. The MRR for the RRF_K = 60 experiment was 0.70, while candidate depth 10 later produced 0.59 with the same RRF_K. This discrepancy needs reproducibility testing.
+4. More queries and independently validated ground truth are required before making strong performance claims.
+
+### 8. Experiment Files
+
+- `data/evaluations/retrieval_ground_truth.json`
+- `data/evaluations/rrf_tuning_results.json`
+- `data/evaluations/candidate_depth_tuning_results.json`
+
+### 9. Next Steps
+
+1. Validate evaluation reproducibility.
+2. Expand the evaluation dataset.
+3. Review ground-truth labels independently of retrieval output.
+4. Continue with the Research Planner and LangGraph Tool Loop.
+
+### 10. Conclusion
+
+The hybrid retrieval system has been implemented and evaluated using keyword retrieval, semantic retrieval and Reciprocal Rank Fusion. Initial experiments indicate that a candidate depth of 5 and RRF_K of 60 are promising configurations. Further validation is required before treating them as optimal production settings.
